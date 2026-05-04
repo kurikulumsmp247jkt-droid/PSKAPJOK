@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Asesmen Akhir Tahun PENDIDIKAN JASAMANI OLAHRAGA DAN KESETAN Kelas 9</title>
+<style>
+:root {
+--primary: #1a237e;
+--primary-light: #3949ab;
+--accent: #ff6f00;
+--danger: #d32f2f;
+--success: #2e7d32;
+--bg: #f5f5f5;
+--card: #ffffff;
+--text: #212121;
+--text-light: #757575;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+.card {
+background: var(--card);
+border-radius: 12px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+padding: 30px;
+margin-bottom: 20px;
+}
+h1 { color: var(--primary); text-align: center; font-size: 1.5em; margin-bottom: 10px; }
+h2 { color: var(--primary-light); font-size: 1.2em; margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; }
+.subtitle { text-align: center; color: var(--text-light); margin-bottom: 20px; font-size: 0.9em; }
+.header-image {
+width: 100%;
+max-height: 200px;
+object-fit: cover;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: var(--primary); }
+.form-group input, .form-group select {
+width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--primary-light); outline: none; }
+.btn {
+display: inline-block; padding: 12px 30px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: #e65100; }
+.btn-success { background: var(--success); color: white; }
+.btn-block { display: block; width: 100%; text-align: center; }
+.timer-bar {
+position: fixed; top: 0; left: 0; right: 0; background: var(--primary); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.timer-bar .time { font-size: 1.3em; font-weight: bold; font-family: monospace; }
+.timer-bar .info { font-size: 0.85em; }
+.question-area { margin-top: 60px; }
+.question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 5px; }
+.question-number { background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+.question-badge { padding: 3px 10px; border-radius: 12px; font-size: 0.75em; font-weight: 600; }
+.badge-hots { background: #e1bee7; color: #6a1b9a; }
+.question-text {
+font-size: 1.05em; line-height: 1.8; margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-light);
+}
+.question-image {
+max-width: 100%;
+height: auto;
+border-radius: 8px;
+margin: 15px 0;
+display: block;
+margin-left: auto;
+margin-right: auto;
+}
+.options { display: flex; flex-direction: column; gap: 15px; }
+.option {
+display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.2s; flex-wrap: wrap;
+}
+.option:hover { border-color: var(--primary-light); background: #e8eaf6; }
+.option.selected { border-color: var(--primary); background: #e8eaf6; }
+.option input[type="radio"] { margin-right: 12px; accent-color: var(--primary); width: 18px; height: 18px; }
+.option-label { font-size: 1em; flex: 1; }
+.option-image {
+max-width: 200px;
+max-height: 150px;
+object-fit: contain;
+border-radius: 6px;
+margin-left: 10px;
+}
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 25px; gap: 10px; }
+.progress-bar { background: #e0e0e0; border-radius: 10px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+.progress-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; border-radius: 10px; transition: width 0.3s; }
+.question-nav { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 20px; }
+.q-nav-btn {
+padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; background: white; cursor: pointer; font-size: 0.8em; font-weight: 600; text-align: center; transition: all 0.2s;
+}
+.q-nav-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+.q-nav-btn.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26,35,126,0.3); }
+.hidden { display: none !important; }
+/* MODAL KEAMANAN */
+#securityModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 10000; display: flex; justify-content: center; align-items: center; }
+#securityModal .modal-content { background: #fff; color: #333; padding: 30px; border-radius: 14px; max-width: 450px; width: 90%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.4); animation: popIn 0.3s ease; }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+#securityModal h2 { color: var(--danger); margin-bottom: 10px; font-size: 1.4em; }
+#securityModal p { margin-bottom: 15px; line-height: 1.5; }
+#securityModal input { width: 100%; padding: 14px; border: 2px solid #ccc; border-radius: 8px; margin: 10px 0; font-size: 1.1em; text-align: center; letter-spacing: 3px; }
+#securityModal .btn { margin-top: 10px; }
+#securityModal .pin-error { color: var(--danger); font-weight: 600; margin-top: 8px; min-height: 20px; }
+#securityModal .violation-count { background: #ffebee; color: var(--danger); padding: 5px 10px; border-radius: 20px; font-size: 0.8em; display: inline-block; margin-bottom: 10px; }
+/* MODAL SPLIT SCREEN */
+#splitScreenModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.98); z-index: 99999; display: flex; justify-content: center; align-items: center; }
+#splitScreenModal .content { background: #1e293b; color: #fff; padding: 30px; border-radius: 16px; max-width: 480px; width: 90%; text-align: center; border: 1px solid #ff6f00; box-shadow: 0 10px 40px rgba(255,111,0,0.2); }
+#splitScreenModal h2 { color: #ff6f00; margin-bottom: 15px; }
+#splitScreenModal p { margin-bottom: 20px; line-height: 1.6; color: #cbd5e1; }
+@media print {
+.timer-bar, .nav-buttons, .question-nav, #securityModal, #splitScreenModal { display: none !important; }
+.question-area { margin-top: 0; }
+}
+@media (max-width: 600px) {
+.container { padding: 10px; }
+.card { padding: 15px; }
+.question-nav { grid-template-columns: repeat(5, 1fr); }
+.nav-buttons { flex-direction: column; }
+.nav-buttons .btn { width: 100%; }
+.option { flex-direction: column; align-items: flex-start; }
+.option-image { margin-left: 0; margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+<!-- ================= PEMBATASAN BROWSER (HANYA CHROME) ================= -->
+<div id="chromeOnlyBlocker" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#ffffff; z-index:999999; text-align:center; font-family:'Segoe UI', sans-serif; flex-direction:column; justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
+<div style="background:rgba(255,255,255,0.05); padding:40px; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.5); max-width:600px; border:1px solid rgba(255,255,255,0.1);">
+<h1 style="font-size:2.5em; margin:0 0 20px 0; color:#ff6f00;">⚠️ Akses Ditolak</h1>
+<p style="font-size:1.2em; line-height:1.6; margin-bottom:25px;">Sistem Asesmen ini <strong>HANYA</strong> dapat dibuka menggunakan <strong>Google Chrome</strong>.</p>
+<p style="background:rgba(0,0,0,0.3); padding:15px; border-radius:8px; margin-bottom:20px; font-size:1em; border-left:4px solid #ff6f00;">💡 <strong>Cara Mengatasi:</strong><br>Salin link/file ini, lalu buka melalui aplikasi <strong>Google Chrome</strong> di perangkat Anda.</p>
+<p style="color:#94a3b8; font-size:0.9em;">Browser lain (Firefox, Safari, Edge, dll) tidak didukung demi keamanan & kompatibilitas sistem ujian.</p>
+</div>
+</div>
+<script>
+(function() {
+const ua = navigator.userAgent;
+const isChrome = /Chrome/.test(ua) && /Google Inc/.test(navigator.vendor) && !/Edg/.test(ua) && !/OPR/.test(ua) && !/Vivaldi/.test(ua) && !/SamsungBrowser/.test(ua);
+if (!isChrome) {
+const blocker = document.getElementById('chromeOnlyBlocker');
+blocker.style.display = 'flex';
+document.documentElement.style.overflow = 'hidden';
+const style = document.createElement('style');
+style.textContent = 'body > *:not(#chromeOnlyBlocker) { display: none !important; }';
+document.head.appendChild(style);
+}
+})();
+</script>
+
+<!-- ================= MODAL BLOKIR SPLIT SCREEN / CLONE ================= -->
+<div id="splitScreenModal" class="hidden">
+<div class="content">
+<h2>🚫 Mode Layar Terbagi / Clone Terdeteksi</h2>
+<p>Sistem ujian ini <strong>tidak mengizinkan</strong> penggunaan split-screen, multi-window, atau aplikasi clone. Harap kembalikan ke mode layar penuh (fullscreen) pada satu layar.</p>
+<button class="btn btn-accent" onclick="dismissSplitScreenModal()" style="width:100%; margin-top:10px;">✅ Saya Sudah Mengatur ke Layar Penuh</button>
+</div>
+</div>
+
+<!-- ================= TIMER & UI UJIAN ================= -->
+<div id="timerBar" class="timer-bar hidden">
+<span class="info" id="studentInfo">-</span>
+<span class="time" id="timerDisplay">01:30:00</span>
+</div>
+<div id="loginPage" class="container">
+<div class="card">
+<div style="height: 0; padding-bottom: calc(25.00%); position:relative; width: 100%;"><iframe allow="autoplay; gyroscope;" allowfullscreen height="100%" referrerpolicy="strict-origin" src="https://www.kapwing.com/e/69edbfc4df397eed6f83ec36" style="border:0; height:100%; left:0; overflow:hidden; position:absolute; top:0; width:100%" title="Embedded content made on Kapwing" width="100%"></iframe></div><p style="font-size: 12px; text-align: right;">Image edited on <a href="https://www.kapwing.com/video-editor">Kapwing</a></p>
+<h1>PENDIDIKAN JASMANI OLAHRAGA DAN KESETAN Kelas 9</h1>
+<div style="background:#e3f2fd; border:2px solid #1565c0; border-radius:8px; padding:15px; margin-bottom:20px;">
+<strong>📋 Petunjuk Pengerjaan:</strong>
+<ul style="margin-left:20px; margin-top:10px; line-height:1.6;">
+<li>Jumlah soal: <strong>Berdoalah Sebelum Bekerja</strong></li>
+<li>Jumlah soal: <strong>40 Pilihan Ganda (A-D)</strong></li>
+<li>Waktu pengerjaan: <strong>120 menit</strong></li>
+<li>Soal ditampilkan <strong>satu per satu</strong></li>
+<li>Peserta boleh mengirim jawaban meskipun ada soal yang belum dijawab</li>
+<li>Jawaban yang sudah dikirim tidak dapat diubah.</li>
+<li><strong>⚠️ Keamanan:</strong> Terdeteksi pindah tab, split-screen, clone app, atau layar sleeping → halaman terblokir. Verifikasi PIN diperlukan. Pelanggaran ke-3 mengakibatkan blokir permanen & auto-submit.</li>
+</ul>
+</div>
+<div class="form-group"><label>👤 Nama Lengkap</label><input type="text" id="inputNama" placeholder="Masukkan nama lengkap" required></div>
+<div class="form-group"><label>🔢 Nomor Peserta</label><input type="text" id="inputNoPeserta" placeholder="Masukkan nomor peserta" required></div>
+<div class="form-group"><label>🏫 Kelas</label><select id="inputKelas" required>
+<option value="">-- Pilih Kelas --</option>
+<option value="9A">9A</option><option value="9B">9B</option><option value="9C">9C</option>
+<option value="9D">9D</option><option value="9E">9E</option><option value="9F">9F</option>
+</select></div>
+<button class="btn btn-primary btn-block" onclick="startExam()">🚀 Mulai Ujian</button>
+</div>
+</div>
+<div id="examPage" class="hidden">
+<div class="container question-area">
+<div class="card">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="question-nav" id="questionNav"></div>
+<div id="questionContainer"></div>
+<div class="nav-buttons">
+<button class="btn btn-primary" id="btnPrev" onclick="prevQuestion()">⬅ Sebelumnya</button>
+<button class="btn btn-accent" id="btnNext" onclick="nextQuestion()">Selanjutnya ➡</button>
+<button class="btn btn-success hidden" id="btnSubmit" onclick="confirmSubmit()">📤 KIRIM JAWABAN</button>
+</div>
+</div>
+</div>
+</div>
+<div id="resultPage" class="hidden">
+<div class="container">
+<div class="card result-card">
+<h1>📊 Hasil Asesmen</h1>
+<div id="resultContent"></div>
+<button class="btn btn-primary" onclick="window.print()" style="margin-top:20px;">🖨️ Cetak Hasil</button>
+</div>
+</div>
+</div>
+<!-- MODAL KEAMANAN -->
+<div id="securityModal" class="hidden">
+<div class="modal-content">
+<span class="violation-count" id="violationBadge">Pelanggaran ke-1</span>
+<h2 id="securityTitle">⚠️ Halaman Terblokir</h2>
+<p id="securityMessage">Anda terdeteksi keluar dari halaman ujian, membuka tab lain, atau perangkat sleeping.</p>
+<div id="pinSection">
+<input type="password" id="pinInput" placeholder="Masukkan Kode PIN" maxlength="10">
+<button class="btn btn-primary btn-block" onclick="verifySecurityPin()">✅ Verifikasi & Lanjutkan</button>
+<div class="pin-error" id="pinError"></div>
+</div>
+<div id="permanentBlockSection" class="hidden">
+<p style="color:var(--danger); font-weight:bold; margin:10px 0;">🚫 Anda telah melanggar aturan keamanan 3 kali.</p>
+<p>Ujian dihentikan permanen. Jawaban akan otomatis dikirim sesuai progres Anda.</p>
+<button class="btn btn-accent btn-block" onclick="forceSubmit()" style="margin-top:15px;">📤 Kirim Jawaban & Selesai</button>
+</div>
+</div>
+</div>
+<script>
+const SOAL_PG = [
+{id:1, topik:"Senam Lantai - Organisasi", hots:false, gambar:null, soal:"Induk organisasi senam di Indonesia adalah...", opsi:[
+    {label:"A. PERWASI", gambar:null},
+    {label:"B. PERSANI", gambar:null},
+    {label:"C. PERBASI", gambar:null},
+    {label:"D. PSSI", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:2, topik:"Senam Lantai - Teknik Dasar", hots:false, gambar:null, soal:"Perbedaan utama antara handstand dan headstand terletak pada...", opsi:[
+    {label:"A. jumlah tumpuan di matras", gambar:null},
+    {label:"B. arah pandangan mata", gambar:null},
+    {label:"C. kecepatan gerakan", gambar:null},
+    {label:"D. posisi kaki saat di atas", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:3, topik:"Senam Lantai - Guling", hots:false, gambar:null, soal:"Gerakan berguling dengan urutan perkenaan bagian tubuh dari tengkuk, punggung, pinggang, dan panggul bagian belakang disebut...", opsi:[
+    {label:"A. Back roll", gambar:null},
+    {label:"B. Forward roll", gambar:null},
+    {label:"C. Tiger sprong", gambar:null},
+    {label:"D. Cartwheel", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:4, topik:"Senam Lantai - Lompat Harimau", hots:false, gambar:null, soal:"Kesalahan yang sering terjadi pada lompat harimau sehingga menyebabkan kegagalan saat mendarat adalah...", opsi:[
+    {label:"A. tolakan kaki terlalu kuat", gambar:null},
+    {label:"B. loncatan terlalu tinggi", gambar:null},
+    {label:"C. tangan tidak kuat menahan beban atau tidak segera menekuk untuk berguling", gambar:null},
+    {label:"D. pandangan terlalu fokus ke depan", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:5, topik:"Senam Lantai - Keseimbangan", hots:false, gambar:null, soal:"Posisi seimbang dengan menumpu pada satu kaki, sementara kaki lainnya diangkat lurus ke belakang dan tangan direntangkan ke samping disebut...", opsi:[
+    {label:"A. Handstand", gambar:null},
+    {label:"B. Sikap pesawat terbang", gambar:null},
+    {label:"C. Headstand", gambar:null},
+    {label:"D. Lompat harimau", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:6, topik:"Senam Lantai - Guling Depan", hots:false, gambar:null, soal:"Salah satu penyebab kegagalan saat melakukan guling depan adalah...", opsi:[
+    {label:"A. kedua tangan tidak ikut menolak", gambar:null},
+    {label:"B. dagu ditempelkan ke dada", gambar:null},
+    {label:"C. posisi badan membulat", gambar:null},
+    {label:"D. tumpuan tangan sangat kuat", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:7, topik:"Senam Lantai - Variasi Gerakan", hots:false, gambar:null, soal:"Gerakan lompat harimau pada dasarnya merupakan variasi dari gerakan dasar...", opsi:[
+    {label:"A. Sikap lilin", gambar:null},
+    {label:"B. Guling belakang", gambar:null},
+    {label:"C. Guling depan", gambar:null},
+    {label:"D. Kayang", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:8, topik:"Senam Lantai - Meroda", hots:false, gambar:null, soal:"Gerakan memutar badan ke arah samping dengan tumpuan kedua tangan dan kaki secara bergantian disebut...", opsi:[
+    {label:"A. Salto", gambar:null},
+    {label:"B. Meroda", gambar:null},
+    {label:"C. Sikap lilin", gambar:null},
+    {label:"D. Kayang", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:9, topik:"Senam Lantai - Meroda", hots:false, gambar:null, soal:"Posisi awal saat melakukan gerakan meroda adalah...", opsi:[
+    {label:"A. menghadap matras", gambar:null},
+    {label:"B. membelakangi matras", gambar:null},
+    {label:"C. berdiri tegak menyampingi arah gerakan", gambar:null},
+    {label:"D. jongkok membulat", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:10, topik:"Senam Lantai - Manfaat", hots:false, gambar:null, soal:"Manfaat melakukan senam lantai secara umum adalah untuk meningkatkan...", opsi:[
+    {label:"A. ketangkasan tubuh serta melatih keberanian dan percaya diri", gambar:null},
+    {label:"B. kekuatan otot serta melatih keberanian dan tanggung jawab", gambar:null},
+    {label:"C. kelenturan otot serta melatih rasa percaya diri dan disiplin", gambar:null},
+    {label:"D. keseimbangan tubuh serta melatih disiplin dan tanggung jawab", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:11, topik:"Senam Lantai - Kesalahan Guling Depan", hots:false, gambar:null, soal:"Di bawah ini adalah bentuk-bentuk kesalahan yang sering dilakukan saat melakukan gerakan berguling ke depan, kecuali...", opsi:[
+    {label:"A. kedua tangannya selalu menumpu di matras dengan kuat", gambar:null},
+    {label:"B. kedua tangan yang menumpu di matras jaraknya kurang tepat", gambar:null},
+    {label:"C. bahu tidak diletakkan di atas matras saat siku dibengkokkan", gambar:null},
+    {label:"D. saat berguling ke depan, kedua tangan tidak membantu menolak", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:12, topik:"Senam Lantai - Kayang", hots:false, gambar:null, soal:"Gerakan meregangkan perut dengan posisi tangan dan kaki menumpu di matras dalam keadaan badan terbalik disebut...", opsi:[
+    {label:"A. Kayang", gambar:null},
+    {label:"B. Sikap lilin", gambar:null},
+    {label:"C. Guling lenting", gambar:null},
+    {label:"D. Meroda", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:13, topik:"Senam Lantai - Pemanasan", hots:false, gambar:null, soal:"Tujuan utama melakukan pemanasan sebelum senam lantai adalah...", opsi:[
+    {label:"A. agar cepat lapar", gambar:null},
+    {label:"B. menghindari cedera otot", gambar:null},
+    {label:"C. menambah tinggi badan", gambar:null},
+    {label:"D. mempercantik gerakan", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:14, topik:"Senam Lantai - Unsur Gerakan", hots:false, gambar:null, soal:"Unsur-unsur gerakan dalam senam lantai meliputi...", opsi:[
+    {label:"A. kekuatan, kelenturan, keseimbangan", gambar:null},
+    {label:"B. kecepatan, kekuatan, daya tahan", gambar:null},
+    {label:"C. kelincahan, ketepatan, pernapasan", gambar:null},
+    {label:"D. keseimbangan saja", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:15, topik:"Senam Lantai - Keamanan", hots:false, gambar:null, soal:"Jika sekolah memiliki fasilitas terbatas, gerakan yang paling aman untuk diajarkan terlebih dahulu adalah...", opsi:[
+    {label:"A. Lompat harimau", gambar:null},
+    {label:"B. Handstand bebas", gambar:null},
+    {label:"C. Roll depan", gambar:null},
+    {label:"D. Headstand tanpa bantuan", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:16, topik:"Senam Lantai - Analisis Gerakan", hots:true, gambar:null, soal:"Seorang siswa jatuh ke samping saat handstand. Analisis penyebabnya adalah...", opsi:[
+    {label:"A. kaki terlalu lurus", gambar:null},
+    {label:"B. kurang keseimbangan", gambar:null},
+    {label:"C. terlalu kuat", gambar:null},
+    {label:"D. terlalu lambat", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:17, topik:"Senam Lantai - Lompat Harimau", hots:true, gambar:null, soal:"Dalam lompat harimau, jika siswa tidak melakukan gulingan dengan baik, maka kemungkinan yang terjadi adalah...", opsi:[
+    {label:"A. kehilangan keseimbangan", gambar:null},
+    {label:"B. gerakan lebih cepat", gambar:null},
+    {label:"C. lebih tinggi", gambar:null},
+    {label:"D. lebih kuat", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:18, topik:"Senam Lantai - Psikologi Olahraga", hots:true, gambar:null, soal:"Seorang siswa takut melakukan lompat harimau. Solusi terbaik adalah...", opsi:[
+    {label:"A. memaksa siswa", gambar:null},
+    {label:"B. menghentikan latihan", gambar:null},
+    {label:"C. mengganti pelajaran", gambar:null},
+    {label:"D. memberi latihan bertahap", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:19, topik:"Senam Lantai - Sikap Pesawat", hots:false, gambar:null, soal:"Dalam sikap pesawat, fungsi tangan direntangkan ke samping adalah...", opsi:[
+    {label:"A. untuk menambah gaya", gambar:null},
+    {label:"B. untuk menjaga keseimbangan", gambar:null},
+    {label:"C. untuk menambah kecepatan", gambar:null},
+    {label:"D. untuk mengurangi beban", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:20, topik:"Senam Lantai - Perbaikan Gerakan", hots:true, gambar:null, soal:"Jika seorang siswa melakukan handstand tetapi badan tidak lurus, maka perbaikan yang tepat adalah...", opsi:[
+    {label:"A. menekuk kaki", gambar:null},
+    {label:"B. menundukkan kepala", gambar:null},
+    {label:"C. mengangkat bahu", gambar:null},
+    {label:"D. meluruskan tubuh", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:21, topik:"PPPK - Tujuan Pertolongan Pertama", hots:false, gambar:null, soal:"Manakah yang tidak sesuai dengan tujuan dalam melakukan pertolongan pertama...", opsi:[
+    {label:"A. menyelamatkan jiwa penderita", gambar:null},
+    {label:"B. memberikan rasa nyaman bagi penderita", gambar:null},
+    {label:"C. mencegah terjadinya cacat pada tubuh penderita", gambar:null},
+    {label:"D. memberikan kesembuhan fisik dan psikis penderita", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:22, topik:"PPPK - Pengertian Medis Dasar", hots:false, gambar:null, soal:"Pernyataan di bawah ini yang merupakan pengertian dari medis dasar yang paling tepat adalah...", opsi:[
+    {label:"A. orang awam yang didik ilmu kedokteran secara khusus tentang tindakan perawatan", gambar:null},
+    {label:"B. tindakan perawatan yang berdasarkan ilmu kedokteran yang dapat dimiliki oleh orang awam", gambar:null},
+    {label:"C. orang awam yang terlatih secara khusus ilmu kedokteran yang batasannya sesuai sertifikat yang dimiliki", gambar:null},
+    {label:"D. tindakan perawatan berdasarkan ilmu kedokteran yang orang awam dapat memilikinya", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:23, topik:"PPPK - Pertolongan Pingsan", hots:false, gambar:null, soal:"Tindakan pertolongan pertama yang harus dilakukan seseorang terhadap korban yang mengalami pingsan saat upacara bendera berguna untuk...", opsi:[
+    {label:"A. menyembuhkan penyakit yang diderita korban agar tidak bertambah parah", gambar:null},
+    {label:"B. mencegah keadaan bertambah buruk sebelum mendapat perawatan dokter", gambar:null},
+    {label:"C. memberikan pengobatan kepada korban agar cepat sembuh", gambar:null},
+    {label:"D. meringankan beban penyakit yang diderita korban", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:24, topik:"PPPK - Patah Tulang", hots:false, gambar:null, soal:"Jika seseorang terjatuh saat berolahraga dan mengalami patah tulang pada salah satu lengannya, maka tanda-tanda dari tulang yang patah tersebut adalah...", opsi:[
+    {label:"A. terasa sakit pada tulang tersebut jika ditekan atau digerakkan", gambar:null},
+    {label:"B. tulang tersebut tidak dapat digerakan dan mengalami pembengkakan", gambar:null},
+    {label:"C. terasa sakit pada tulang tersebut dan mengalami pembengkakan", gambar:null},
+    {label:"D. terasa sakit dan tidak bisa digerakan, bengkak dan kebiru-biruan", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:25, topik:"PPPK - Perawatan Luka", hots:false, gambar:null, soal:"Cairan-cairan di bawah ini yang digunakan untuk membersihkan luka adalah...", opsi:[
+    {label:"A. boorwater dan betadhine", gambar:null},
+    {label:"B. boorwater dan obat merah", gambar:null},
+    {label:"C. rivanol dan boorwater", gambar:null},
+    {label:"D. rivanol dan obat merah", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:26, topik:"PPPK - Pendarahan", hots:false, gambar:null, soal:"Apabila terjadi pendarahan di bagian tungkai atau anggota tubuh bagian bawah, salah satu tindakan pertolongannya adalah...", opsi:[
+    {label:"A. jangan banyak digerakkan bagian tubuh yang mengalami pendarahan", gambar:null},
+    {label:"B. angkat bagian tubuh yang pendarahan lebih tinggi dari jantung", gambar:null},
+    {label:"C. tutupi bagian tubuh yang pendarahan dengan kasa steril", gambar:null},
+    {label:"D. mengistirahatkan bagian tubuh yang mengalami pendarahan", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:27, topik:"PPPK - Luka Bakar", hots:false, gambar:null, soal:"Jenis obat dalam kotak PPPK yang berfungsi untuk mengobati luka bakar adalah...", opsi:[
+    {label:"A. salep minyak ikan", gambar:null},
+    {label:"B. minyak kayu putih", gambar:null},
+    {label:"C. obat oles atau balsam", gambar:null},
+    {label:"D. minyak angin", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:28, topik:"PPPK - Pembalut", hots:false, gambar:null, soal:"Pembalut yang biasanya digunakan untuk kecelakaan seperti patah tulang lengan, cidera di kepala atau di lutut adalah...", opsi:[
+    {label:"A. pembalut segiempat", gambar:null},
+    {label:"B. pembalut segitiga", gambar:null},
+    {label:"C. kasa steril", gambar:null},
+    {label:"D. perban", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:29, topik:"PPPK - Alat Pembalut", hots:false, gambar:null, soal:"Alat dalam PPPK yang digunakan untuk membalut luka yang sudah ditutupi oleh kasa steril adalah...", opsi:[
+    {label:"A. pembalut segitiga", gambar:null},
+    {label:"B. pembalut segiempat", gambar:null},
+    {label:"C. plester", gambar:null},
+    {label:"D. perban", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:30, topik:"PPPK - Pengertian", hots:false, gambar:null, soal:"Pertolongan pertama pada korban kecelakaan sebelum diberikan pertolongan lebih lanjut oleh dokter atau ahli adalah merupakan...", opsi:[
+    {label:"A. sifat dari pertolongan pertama", gambar:null},
+    {label:"B. tujuan dari pertolongan pertama", gambar:null},
+    {label:"C. fungsi dari pertolongan pertama", gambar:null},
+    {label:"D. manfaat dari pertolongan pertama", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:31, topik:"PPPK - Prinsip Dasar", hots:false, gambar:null, soal:"Manakah pernyataan di bawah ini yang bukan merupakan prinsip dasar dalam memberikan pertolongan pertama...", opsi:[
+    {label:"A. mengerti tentang arti, tujuan dan praktik dalam PPPK", gambar:null},
+    {label:"B. mampu menggunakan alat-alat PPPK dengan cepat dan tepat", gambar:null},
+    {label:"C. memastikan penolong tersebut bukan menjadi korban berikutnya", gambar:null},
+    {label:"D. memberikan pengobatan yang cepat dan tepat pada penderita/korban", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:32, topik:"PPPK - Tugas Penolong", hots:false, gambar:null, soal:"Secara umum tugas orang yang memberikan pertolongan pertama saat tiba di tempat kejadian adalah seperti di bawah ini, kecuali...", opsi:[
+    {label:"A. memperkenalkan dirinya kepada orang terkait dengan keahliannya dalam memberikan pertolongan", gambar:null},
+    {label:"B. mencari data-data tentang kejadian atas peristiwa yang sedang terjadi tersebut", gambar:null},
+    {label:"C. mengenali dan mengatasi masalah yang dapat mengancam jiwa dari si penderita", gambar:null},
+    {label:"D. memastikan keselamatan bagi penolong, penderita maupun orang lain", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:33, topik:"PPPK - Pengertian", hots:false, gambar:null, soal:"Pernyataan yang paling benar di bawah ini terkait dengan pengertian pertolongan pertama adalah...", opsi:[
+    {label:"A. pemberian pertolongan segera pada penderita sakit atau cidera/ kecelakaan medis dasar", gambar:null},
+    {label:"B. pemberian pertolongan segera pada penderita sakit atau cidera/ kecelakaan yang memerlukan penanganan medis dasar", gambar:null},
+    {label:"C. pemberian pertolongan segera pada penderita sakit atau cidera/ kecelakaan dengan cara cepat dan medis dasar", gambar:null},
+    {label:"D. pemberian pertolongan segera pada penderita sakit atau cidera/ kecelakaan dengan cepat, tepat dan medis dasar", gambar:null}
+  ], jawaban:"B"},
+  
+  {id:34, topik:"PPPK - Pertolongan Pingsan", hots:true, gambar:null, soal:"Hal pertama kali yang harus dilakukan penolong kepada orang yang pingsan di pinggir jalan atau di tengah lapangan adalah...", opsi:[
+    {label:"A. mengangkat korban ke tempat yang teduh dan aman", gambar:null},
+    {label:"B. memberikan bau-bauan yang menyengat di hidung korban", gambar:null},
+    {label:"C. memberikan nafas buatan kepada korban agar cepat siuman", gambar:null},
+    {label:"D. memberikan pertolongan secepatnya pada korban di tempat kejadian", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:35, topik:"PPPK - Shock", hots:false, gambar:null, soal:"Di bawah ini adalah tindakan pertolongan pertama pada orang yang mengalami shock karena kepanasan atau kecapaian, kecuali...", opsi:[
+    {label:"A. amankan penderita atau korban dari bahaya yang lebih besar", gambar:null},
+    {label:"B. berikan bau-baun yang menyengat ke hidung korban", gambar:null},
+    {label:"C. longgarkan pakaian yang dikenakan pada korban", gambar:null},
+    {label:"D. baringkan korban dalam keadaan telungkup", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:36, topik:"PPPK - Luka Memar", hots:false, gambar:null, soal:"Cara mengobati pertolongan pertama pada orang yang mengalami luka memar adalah...", opsi:[
+    {label:"A. bagian yang luka diobati dan diistirahatkan", gambar:null},
+    {label:"B. bagian yang luka cukup dikompres dengan es", gambar:null},
+    {label:"C. bagian yang luka dikompres dan diistirahatkan", gambar:null},
+    {label:"D. bagian yang luka cukup diistirahatkan saja", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:37, topik:"PPPK - Patah Tulang", hots:false, gambar:null, soal:"Jika terjadi patah tulang, penggunaan bidai bertujuan untuk...", opsi:[
+    {label:"A. mengurangi rasa sakit saja", gambar:null},
+    {label:"B. menghentikan pendarahan", gambar:null},
+    {label:"C. mempercepat penyembuhan langsung", gambar:null},
+    {label:"D. menjaga posisi tulang agar tidak bergerak", gambar:null}
+  ], jawaban:"D"},
+  
+  {id:38, topik:"PPPK - Mimisan", hots:false, gambar:null, soal:"Saat terjadi mimisan, posisi tubuh yang benar adalah...", opsi:[
+    {label:"A. menunduk sedikit ke depan", gambar:null},
+    {label:"B. menoleh ke samping", gambar:null},
+    {label:"C. menengadah", gambar:null},
+    {label:"D. berbaring", gambar:null}
+  ], jawaban:"A"},
+  
+  {id:39, topik:"PPPK - Pertolongan Korban Panik", hots:true, gambar:null, soal:"Jika seseorang mengalami luka dan panik, langkah pertama yang harus dilakukan penolong adalah...", opsi:[
+    {label:"A. memanggil orang banyak", gambar:null},
+    {label:"B. mengobati langsung", gambar:null},
+    {label:"C. menenangkan korban", gambar:null},
+    {label:"D. membiarkan", gambar:null}
+  ], jawaban:"C"},
+  
+  {id:40, topik:"PPPK - Penggunaan Mitela", hots:false, gambar:null, soal:"Penggunaan mitela (pembalut segitiga) yang paling tepat adalah pada kondisi...", opsi:[
+    {label:"A. menggendong lengan yang mengalami cedera atau patah tulang", gambar:null},
+    {label:"B. membersihkan kotoran di sekitar luka luar", gambar:null},
+    {label:"C. sebagai pengganti obat merah", gambar:null},
+    {label:"D. luka sayat kecil di jari tangan", gambar:null}
+  ], jawaban:"A"}
+];
+
+// Variabel Global
+let currentQuestion = 0, answers = {}, studentData = {}, examStarted = false, examFinished = false;
+let timerInterval, timeLeft = 120 * 60;
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFN1EvYARwGGqwQOXe2DtvO4qQrPzawjDZ851bt1a_DWXqwkZC_eMwo4GI5vGHmX8pew/exec";
+let violationCount = 0;
+let isBlocked = false;
+const VERIFICATION_PIN = "PJOK2026";
+
+// === DETEKSI SPLIT SCREEN / CLONE APP ===
+function isSplitScreenOrCloneActive() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const sw = window.screen.width;
+  const sh = window.screen.height;
+  // Gunakan rasio terkecil untuk cover portrait/landscape
+  const ratio = Math.min(w / sw, h / sh);
+  // Threshold 0.65 aman untuk mobile split-screen
+  return ratio < 0.65;
+}
+
+function showSplitScreenModal() {
+  document.getElementById('splitScreenModal').classList.remove('hidden');
+  document.getElementById('splitScreenModal').style.display = 'flex';
+}
+function dismissSplitScreenModal() {
+  if (isSplitScreenOrCloneActive()) {
+    alert('Layar Anda masih terdeteksi dalam mode terbagi/clone. Harap atur ke layar penuh dulu.');
+    return;
+  }
+  document.getElementById('splitScreenModal').classList.add('hidden');
+  document.getElementById('splitScreenModal').style.display = 'none';
+}
+
+window.addEventListener('resize', () => {
+  if (examStarted && !examFinished && !isBlocked) {
+    if (isSplitScreenOrCloneActive()) showSplitScreenModal();
+  }
+});
+
+// Monitor berkala selama ujian
+let splitScreenMonitor;
+function startSingleWindowMonitor() {
+  if (isSplitScreenOrCloneActive()) showSplitScreenModal();
+  splitScreenMonitor = setInterval(() => {
+    if (examStarted && !examFinished && !isBlocked) {
+      if (isSplitScreenOrCloneActive() && document.getElementById('splitScreenModal').classList.contains('hidden')) {
+        showSplitScreenModal();
+      }
+    }
+  }, 2000);
+}
+
+// ================= FUNGSI UJIAN =================
+function startExam() {
+  const nama = document.getElementById('inputNama').value.trim();
+  const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+  const kelas = document.getElementById('inputKelas').value;
+  if (!nama || !noPeserta || !kelas) { alert('Harap isi semua data peserta!'); return; }
+  
+  // Cek awal sebelum mulai
+  if (isSplitScreenOrCloneActive()) {
+    alert('⚠️ Mode layar terbagi atau aplikasi clone terdeteksi. Harap buka dalam mode layar penuh (fullscreen) sebelum memulai ujian.');
+    return;
+  }
+
+  studentData = { nama, noPeserta, kelas };
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('examPage').classList.remove('hidden');
+  document.getElementById('timerBar').classList.remove('hidden');
+  document.getElementById('studentInfo').textContent = `${nama} | ${kelas}`;
+  examStarted = true;
+  renderQuestionNav();
+  renderQuestion(0);
+  startTimer();
+  startSingleWindowMonitor(); // Aktifkan monitor anti-split
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert('⏰ Waktu habis! Jawaban otomatis dikirim.');
+      submitExam(true);
+      return;
+    }
+    const h = Math.floor(timeLeft / 3600), m = Math.floor((timeLeft % 3600) / 60), s = timeLeft % 60;
+    document.getElementById('timerDisplay').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }, 1000);
+}
+
+function renderQuestionNav() {
+  const nav = document.getElementById('questionNav');
+  nav.innerHTML = '';
+  const totalQ = SOAL_PG.length;
+  for (let i = 0; i < totalQ; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'q-nav-btn';
+    btn.textContent = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    btn.id = `qnav-${i}`;
+    nav.appendChild(btn);
+  }
+}
+function updateQuestionNav() {
+  const totalQ = SOAL_PG.length;
+  for (let i = 0; i < totalQ; i++) {
+    const btn = document.getElementById(`qnav-${i}`);
+    btn.classList.remove('current', 'answered');
+    if (i === currentQuestion) btn.classList.add('current');
+    if (answers[i] !== undefined) btn.classList.add('answered');
+  }
+}
+function renderQuestion(index) {
+  currentQuestion = index;
+  const soal = SOAL_PG[index];
+  const totalQ = SOAL_PG.length;
+  const container = document.getElementById('questionContainer');
+  let badgeHTML = soal.hots ? `<span class="question-badge badge-hots">HOTS</span>` : '';
+  let html = `<div class="question-header"><span class="question-number">Soal ${index + 1} dari ${totalQ} — ${soal.topik}</span>${badgeHTML}</div>`;
+  if (soal.gambar) html += `<img src="${soal.gambar}" alt="Soal ${index + 1}" class="question-image">`;
+  html += `<div class="question-text">${soal.soal}</div><div class="options">`;
+  soal.opsi.forEach((opt, idx) => {
+    const letter = opt.label.charAt(0);
+    const selected = answers[index] === letter ? 'selected' : '';
+    let optionHTML = `<label class="option ${selected}" onclick="selectOption(${index}, '${letter}', this)">
+<input type="radio" name="q${index}" value="${letter}" ${selected ? 'checked' : ''}>
+<span class="option-label">${opt.label}</span>`;
+    if (opt.gambar) optionHTML += `<img src="${opt.gambar}" alt="Opsi ${letter}" class="option-image">`;
+    optionHTML += `</label>`;
+    html += optionHTML;
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+  document.getElementById('btnPrev').disabled = index === 0;
+  if (index === totalQ - 1) {
+    document.getElementById('btnNext').classList.add('hidden');
+    document.getElementById('btnSubmit').classList.remove('hidden');
+  } else {
+    document.getElementById('btnNext').classList.remove('hidden');
+    document.getElementById('btnSubmit').classList.add('hidden');
+  }
+  document.getElementById('progressFill').style.width = `${(Object.keys(answers).length / totalQ) * 100}%`;
+  updateQuestionNav();
+}
+function selectOption(qIndex, letter, element) {
+  answers[qIndex] = letter;
+  element.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+  element.classList.add('selected');
+  element.querySelector('input').checked = true;
+  document.getElementById('progressFill').style.width = `${(Object.keys(answers).length / SOAL_PG.length) * 100}%`;
+  updateQuestionNav();
+}
+function prevQuestion() { if (currentQuestion > 0) renderQuestion(currentQuestion - 1); }
+function nextQuestion() { if (currentQuestion < SOAL_PG.length - 1) renderQuestion(currentQuestion + 1); }
+function confirmSubmit() {
+  const unanswered = SOAL_PG.length - Object.keys(answers).length;
+  let msg = 'Apakah Anda yakin ingin mengirim jawaban?';
+  if (unanswered > 0) msg += `\n⚠️ Masih ada ${unanswered} soal yang belum dijawab.`;
+  msg += '\nJawaban yang sudah dikirim tidak dapat diubah.';
+  if (confirm(msg)) submitExam(false);
+}
+async function submitExam(auto, permanentBlock = false) {
+  if (examFinished) return;
+  examFinished = true;
+  clearInterval(timerInterval);
+  if (splitScreenMonitor) clearInterval(splitScreenMonitor);
+  
+  let correctCount = 0, pgDetails = [];
+  SOAL_PG.forEach((soal, i) => {
+    const ua = answers[i] || 'Tidak dijawab';
+    const ok = ua === soal.jawaban;
+    if (ok) correctCount++;
+    pgDetails.push({no:soal.id, topik:soal.topik, benar:soal.jawaban, siswa:ua, status:ok?'✅':'❌'});
+  });
+  const scorePG = Math.round((correctCount / SOAL_PG.length) * 100);
+  document.getElementById('examPage').classList.add('hidden');
+  document.getElementById('timerBar').classList.add('hidden');
+  const payload = {
+    nama: studentData.nama, noPeserta: studentData.noPeserta, kelas: studentData.kelas,
+    waktuMulai: new Date().toISOString(), waktuSelesai: new Date().toISOString(), waktuPengerjaan: formatTime(120*60-timeLeft),
+    autoSubmit: auto?'Ya':'Tidak', skorPG: scorePG, benarPG: correctCount, totalPG: SOAL_PG.length,
+    pgDetails: JSON.stringify(pgDetails), timestamp: new Date().toISOString(),
+    violationCount: violationCount,
+    statusBlokir: permanentBlock ? 'TERBLOKIR PERMANEN' : 'NORMAL'
+  };
+  try {
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+  } catch(e) { console.error('Gagal kirim ke Google Sheet:', e); }
+  showResult(scorePG, correctCount, SOAL_PG.length, permanentBlock);
+}
+function showResult(score, correct, total, isBlockedPermanent = false) {
+  document.getElementById('resultPage').classList.remove('hidden');
+  let grade = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'E';
+  let status = score >= 75 ? '✅ LULUS' : '❌ BELUM LULUS';
+  if (isBlockedPermanent) status = '🚫 UJIAN DIHENTIKAN KARENA PELANGGARAN';
+  let tableRows = SOAL_PG.map((s,i)=>{
+    const ua=answers[i]||'-';
+    const ok=ua===s.jawaban;
+    return `<tr style="background:${ok?'#e8f5e9':'#ffebee'}">
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${s.id}</td>
+<td style="padding:6px; border:1px solid #ddd;">${s.topik}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center; font-weight:bold;">${s.jawaban}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${ua}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${ok?'✅':'❌'}</td>
+</tr>`;
+  }).join('');
+  document.getElementById('resultContent').innerHTML = `
+<div style="text-align:center; font-size:3em; font-weight:bold; color:var(--primary); margin:10px 0;">${score}</div>
+<div style="text-align:center; font-size:1.2em; color:var(--text-light); margin-bottom:15px;">Nilai Pilihan Ganda</div>
+<p style="text-align:center; margin:15px 0;">Benar: <strong>${correct}</strong> dari <strong>${total}</strong> soal PG</p>
+<p style="text-align:center; font-size:1.3em; font-weight:bold;">Grade: ${grade} | ${status}</p>
+${violationCount > 0 ? `<p style="text-align:center; color:var(--danger); margin-top:5px;">⚠️ Total Pelanggaran Keamanan: ${violationCount}</p>` : ''}
+<div style="margin-top:20px; text-align:left; background:#f8f9fa; padding:15px; border-radius:8px; overflow-x:auto;">
+<h3 style="margin-bottom:10px;">📝 Detail Jawaban PG:</h3>
+<table style="width:100%; border-collapse:collapse; font-size:0.85em;">
+<tr style="background:var(--primary); color:white;"><th style="padding:8px; border:1px solid #ddd;">No</th><th style="padding:8px; border:1px solid #ddd;">Topik</th><th style="padding:8px; border:1px solid #ddd;">Benar</th><th style="padding:8px; border:1px solid #ddd;">Siswa</th><th style="padding:8px; border:1px solid #ddd;">Status</th></tr>
+${tableRows}
+</table>
+</div>`;
+}
+function formatTime(s) {
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+// === SISTEM KEAMANAN & ANTI-CHEATING ===
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden && examStarted && !examFinished && !isBlocked) triggerSecurityBlock();
+});
+window.addEventListener('blur', function() {
+  if (examStarted && !examFinished && !isBlocked) setTimeout(() => { if (document.hidden) triggerSecurityBlock(); }, 400);
+});
+function triggerSecurityBlock() {
+  isBlocked = true;
+  violationCount++;
+  const modal = document.getElementById('securityModal');
+  modal.classList.remove('hidden');
+  modal.style.display = 'flex';
+  document.getElementById('violationBadge').textContent = `Pelanggaran ke-${violationCount}`;
+  if (violationCount >= 3) {
+    document.getElementById('securityTitle').textContent = '🚫 Ujian Dihentikan Permanen';
+    document.getElementById('securityMessage').textContent = 'Anda telah melanggar aturan keamanan 3 kali. Halaman dikunci permanen.';
+    document.getElementById('pinSection').classList.add('hidden');
+    document.getElementById('permanentBlockSection').classList.remove('hidden');
+  } else {
+    document.getElementById('securityTitle').textContent = '⚠️ Halaman Terblokir';
+    document.getElementById('securityMessage').textContent = 'Anda terdeteksi pindah tab, membuka situs lain, split-screen, atau perangkat sleeping. Masukkan PIN untuk verifikasi.';
+    document.getElementById('pinSection').classList.remove('hidden');
+    document.getElementById('permanentBlockSection').classList.add('hidden');
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinError').textContent = '';
+    document.getElementById('pinInput').focus();
+  }
+}
+function verifySecurityPin() {
+  const input = document.getElementById('pinInput').value.trim();
+  if (input === VERIFICATION_PIN) {
+    isBlocked = false;
+    document.getElementById('securityModal').style.display = 'none';
+    document.getElementById('securityModal').classList.add('hidden');
+  } else {
+    document.getElementById('pinError').textContent = '❌ PIN salah! Silakan coba lagi.';
+  }
+}
+function forceSubmit() {
+  document.getElementById('securityModal').style.display = 'none';
+  document.getElementById('securityModal').classList.add('hidden');
+  submitExam(true, true);
+}
+</script>
+</body>
+</html>
